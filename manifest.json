@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "tiny-a11y — see your page through someone else's eyes",
+  "version": "0.1.0",
+  "description": "Simulate six accessibility personas on any page: keyboard, screen reader, low vision, colour blind, deaf, cognitive. Every mark says what breaks for that person.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "tiny-a11y",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/personas.js", "src/detect.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

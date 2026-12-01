@@ -1,0 +1,11 @@
+{
+  "name": "tiny-a11y-extension",
+  "version": "0.1.0",
+  "description": "Chrome extension that simulates six accessibility personas on any page: keyboard, screen reader, low vision, colour blind, deaf, cognitive.",
+  "private": true,
+  "scripts": {
+    "test": "node test/test_extension.js"
+  },
+  "keywords": ["accessibility", "a11y", "chrome-extension", "wcag", "persona", "zero-dependency"],
+  "license": "MIT"
+}

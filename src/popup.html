@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>tiny-a11y</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>tiny-a11y</h1>
+    <p class="tag">See your page through someone else's eyes.</p>
+  </header>
+
+  <section id="personas" aria-label="Choose a persona">
+    <!-- populated by popup.js -->
+  </section>
+
+  <section id="summary" aria-live="polite">
+    <p class="muted">Pick a persona to simulate it on this page.</p>
+  </section>
+
+  <section id="findings" hidden>
+    <h2>What this person cannot do</h2>
+    <ul id="finding-list"></ul>
+  </section>
+
+  <footer>
+    <button id="clear" type="button" class="clear">Turn it off</button>
+    <p class="muted small">Nothing leaves your browser. No telemetry, no network calls.</p>
+  </footer>
+
+  <script src="personas.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
