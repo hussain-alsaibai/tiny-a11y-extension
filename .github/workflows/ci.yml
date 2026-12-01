@@ -23,5 +23,12 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Clone the sibling library for the parity check
+        # The rule-parity test compares the extension's rule ids against the
+        # Python library's. The library is a separate repo, so it has to be
+        # cloned for the check to RUN rather than skip. Without this the
+        # parity check silently skips in CI - and a check that skips is not a
+        # check.
+        run: git clone --depth 1 https://github.com/hussain-alsaibai/tiny-a11y.git ../tiny-a11y
       - name: Run tests
         run: node test/test_extension.js

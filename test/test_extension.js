@@ -86,16 +86,31 @@ for (const p of PERSONAS) {
 }
 
 console.log('\n-- rule parity with the Python library --');
-const PY_RULES = fs.readFileSync(
-  path.join(__dirname, '..', '..', 'tiny-a11y', 'tiny_a11y.py'), 'utf8');
-const pyIds = new Set((PY_RULES.match(/rule="(a11y-[a-z0-9-]+)"/g) || [])
-  .map((m) => m.slice(6, -1)));
-const missing = RULES.filter((r) => !pyIds.has(r));
-check('every extension rule exists in the Python library',
-  missing.length === 0,
-  'not in tiny-a11y: ' + missing.join(', '));
-check('the counts match', RULES.length === pyIds.size,
-  'extension has ' + RULES.length + ', python has ' + pyIds.size);
+// The sibling library is a SEPARATE repo. It is not vendored into this one,
+// and it is not checked out on a CI runner - so the path is searched, and the
+// check SKIPS when the library is not present.
+//
+// The first version of this test read a path that only exists on my box
+// ('../../tiny-a11y/tiny_a11y.py'), so CI died with ENOENT. A parity check
+// that only runs on the author's machine is not a parity check.
+const PARITY_CANDIDATES = [
+  path.join(__dirname, '..', '..', 'tiny-a11y', 'tiny_a11y.py'),
+  path.join(__dirname, '..', 'vendor', 'tiny_a11y.py'),
+];
+const pyPath = PARITY_CANDIDATES.find((p) => fs.existsSync(p));
+if (!pyPath) {
+  console.log('  SKIP  the tiny-a11y library is not present here (clone it beside this repo to run the parity check)');
+} else {
+  const PY_RULES = fs.readFileSync(pyPath, 'utf8');
+  const pyIds = new Set((PY_RULES.match(/rule="(a11y-[a-z0-9-]+)"/g) || [])
+    .map((m) => m.slice(6, -1)));
+  const missing = RULES.filter((r) => !pyIds.has(r));
+  check('every extension rule exists in the Python library',
+    missing.length === 0,
+    'not in tiny-a11y: ' + missing.join(', '));
+  check('the counts match', RULES.length === pyIds.size,
+    'extension has ' + RULES.length + ', python has ' + pyIds.size);
+}
 
 // ---------------------------------------------------------------------------
 // 3. The DOM tests (real browser)
